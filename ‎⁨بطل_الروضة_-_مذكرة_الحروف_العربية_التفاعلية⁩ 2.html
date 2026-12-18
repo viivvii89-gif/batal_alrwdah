@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>بطل الروضة - مذكرة الحروف العربية التفاعلية</title>
+    <style>
+        /* === اعدادات عامة وتصميم عصري بدون اي مكتبات خارجية === */
+        :root {
+            --bg-main: #f8fafc;
+            --bg-grad: linear-gradient(135deg, #fffdf5 0%, #f0f9ff 48%, #fdf4ff 100%);
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --primary: #7c3aed;
+            --primary-dark: #6d28d9;
+            --sky: #0284c7;
+            --emerald: #059669;
+            --amber: #d97706;
+            --rose: #e11d48;
+            --indigo: #4f46e5;
+            --border-soft: #e2e8f0;
+            --radius-lg: 1.5rem;
+            --radius-xl: 2rem;
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+            --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Arial, "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+            background: var(--bg-grad);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+            padding-bottom: 6.5rem;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        input, textarea, select {
+            font-family: inherit;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ازرار ناعمة بتأثير لمس لطيف */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            border: 2px solid transparent;
+            border-radius: 1rem;
+            padding: 0.55rem 0.95rem;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            background: #f1f5f9;
+            color: var(--text-main);
+            box-shadow: 0 4px 0 rgba(15, 23, 42, 0.1);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 rgba(15, 23, 42, 0.12);
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 rgba(15, 23, 42, 0.1);
+        }
+
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-sky { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+        .btn-sky:hover { background: #bae6fd; }
+        .btn-amber { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+        .btn-amber:hover { background: #fde68a; }
+        .btn-emerald { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+        .btn-emerald:hover { background: #a7f3d0; }
+        .btn-emerald-solid { background: var(--emerald); color: #fff; border-color: #047857; }
+        .btn-indigo { background: #e0e7ff; color: #3730a3; border-color: #a5b4fc; }
+        .btn-indigo-solid { background: var(--indigo); color: #fff; }
+        .btn-rose { background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
+        .btn-purple-soft { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+        .btn-pink-soft { background: #fce7f3; color: #9d174d; border-color: #f9a8d4; }
+        .btn-white { background: #ffffff; color: #334155; border-color: #cbd5e1; }
+        .btn-active { outline: 2px solid #0f172a; }
+
+        /* الشريط العلوي */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ede9fe;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        .header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0.65rem 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .brand-logo {
+            width: 2.6rem;
+            height: 2.6rem;
+            border-radius: 0.9rem;
+            background: linear-gradient(135deg, #fde68a, #fbcfe8, #bae6fd);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .brand h1 {
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: var(--text-main);
+            line-height: 1.25;
+        }
+
+        .brand p {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .nav-row {
+            border-top: 1px solid #f1f5f9;
+            padding-top: 0.45rem;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 0.45rem;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 3%;
+            background: linear-gradient(270deg, #10b981, #0ea5e9, #8b5cf6);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        /* المحتوى الرئيسي */
+        main {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 1.25rem 0.9rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            padding: 1.25rem;
+            border: 2px solid var(--border-soft);
+            box-shadow: var(--shadow-md);
+        }
+
+        .section-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        .badge-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+        .badge-purple { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+        .badge-sky { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+        .badge-emerald { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+
+        /* صفحة دليل المعلم */
+        .guide-hero {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            align-items: center;
+            border-color: #fde68a;
+        }
+
+        .guide-hero h2 {
+            font-size: 1.85rem;
+            font-weight: 900;
+            margin: 0.4rem 0;
+        }
+
+        .guide-hero p {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.98rem;
+        }
+
+        .progress-card {
+            background: #f5f3ff;
+            border: 2px solid #ddd6fe;
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .progress-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+
+        .guide-item {
+            border-radius: var(--radius-lg);
+            padding: 1.15rem;
+            background: #fff;
+            border: 2px solid #e2e8f0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .guide-item h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 1.05rem;
+            font-weight: 900;
+            margin-bottom: 0.45rem;
+        }
+
+        .step-num {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+        }
+
+        /* لوحة الحروف الـ 28 */
+        .letters-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .letter-tile {
+            position: relative;
+            border-radius: 1.4rem;
+            padding: 1rem 0.6rem;
+            border: 2px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 0 rgba(15, 23, 42, 0.08);
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .letter-tile:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 0 rgba(15, 23, 42, 0.1);
+        }
+
+        .letter-tile .tile-char {
+            font-size: 2.7rem;
+            font-weight: 900;
+            line-height: 1.05;
+            color: var(--text-main);
+        }
+
+        .letter-tile .tile-emoji {
+            font-size: 1.7rem;
+        }
+
+        .letter-tile .tile-word {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #334155;
+        }
+
+        .tile-star {
+            position: absolute;
+            top: 0.45rem;
+            left: 0.45rem;
+            width: 1.6rem;
+            height: 1.6rem;
+            border-radius: 999px;
+            background: #facc15;
+            color: #0f172a;
+            font-size: 0.9rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        /* الوان باستيل للبطاقات */
+        .bg-rose-soft { background: #fff1f2; border-color: #fecdd3; }
+        .bg-sky-soft { background: #f0f9ff; border-color: #bae6fd; }
+        .bg-amber-soft { background: #fffbeb; border-color: #fde68a; }
+        .bg-emerald-soft { background: #ecfdf5; border-color: #a7f3d0; }
+        .bg-purple-soft { background: #faf5ff; border-color: #e9d5ff; }
+        .bg-pink-soft { background: #fdf2f8; border-color: #fbcfe8; }
+        .bg-indigo-soft { background: #eef2ff; border-color: #c7d2fe; }
+
+        /* بطاقة الحرف الضخمة البارزة */
+        .hero-letter-card {
+            background: linear-gradient(135deg, #ffffff 0%, #fffbeb 48%, #f0f9ff 100%);
+            border: 4px solid #ddd6fe;
+            border-radius: 2.2rem;
+            padding: 1.5rem 1.25rem;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .hero-letter-top {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .hero-char-box {
+            width: 12rem;
+            height: 12rem;
+            border-radius: 2.2rem;
+            background: linear-gradient(135deg, #fef3c7, #fce7f3, #e0f2fe);
+            border: 5px solid #ffffff;
+            outline: 4px solid rgba(196, 181, 253, 0.75);
+            box-shadow: 0 18px 30px -10px rgba(15, 23, 42, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--text-main);
+            text-shadow: 0 6px 0 rgba(15, 23, 42, 0.08);
+            transition: transform 0.25s ease;
+        }
+
+        .hero-char-box:hover {
+            transform: scale(1.04);
+        }
+
+        .hero-letter-title {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--text-main);
+        }
+
+        /* الامثلة */
+        .featured-example {
+            background: linear-gradient(270deg, #f0f9ff, #ffffff, #fffbeb);
+            border: 2px solid #e0f2fe;
+            border-radius: 1.5rem;
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .featured-emoji {
+            width: 5.5rem;
+            height: 5.5rem;
+            border-radius: 1.4rem;
+            background: #fff;
+            border: 2px solid #fde68a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.4rem;
+            flex-shrink: 0;
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+
+        .featured-word {
+            font-size: 2.2rem;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .example-btn {
+            border-radius: 1.25rem;
+            padding: 0.9rem 0.6rem;
+            border: 2px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            cursor: pointer;
+            box-shadow: 0 3px 0 rgba(15, 23, 42, 0.08);
+            transition: transform 0.12s ease;
+        }
+
+        .example-btn:hover { transform: translateY(-2px); }
+        .example-btn .ex-emoji { font-size: 2.6rem; }
+        .example-btn .ex-word { font-size: 1.15rem; font-weight: 900; color: var(--text-main); }
+
+        /* سبورة التتبع */
+        .tracing-wrap {
+            width: 100%;
+            height: 17rem;
+            border-radius: 1.5rem;
+            border: 3px dashed #c4b5fd;
+            background-color: #f8fafc;
+            overflow: hidden;
+            margin-top: 0.75rem;
+        }
+
+        .tracing-board {
+            width: 100%;
+            height: 100%;
+            display: block;
+            touch-action: none;
+            background-image:
+                linear-gradient(to bottom, transparent 32%, rgba(148, 163, 184, 0.24) 33%, transparent 34%),
+                linear-gradient(to bottom, transparent 66%, rgba(244, 63, 94, 0.28) 67%, transparent 68%);
+        }
+
+        .color-dot {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 999px;
+            border: 2px solid #fff;
+            outline: 1px solid #94a3b8;
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+
+        .color-dot:hover { transform: scale(1.1); }
+
+        .select-control {
+            padding: 0.45rem 0.65rem;
+            border-radius: 0.85rem;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: var(--text-main);
+        }
+
+        /* الانشطة التفاعلية */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .quiz-options-words {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.65rem;
+            margin-top: 0.75rem;
+        }
+
+        .quiz-options-letters {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.65rem;
+            margin-top: 0.75rem;
+        }
+
+        .quiz-btn {
+            border-radius: 1.2rem;
+            padding: 0.85rem 0.5rem;
+            border: 2px solid #e2e8f0;
+            background: #f8fafc;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            box-shadow: 0 3px 0 rgba(15, 23, 42, 0.08);
+            transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .quiz-btn:hover { transform: translateY(-2px); background: #f0f9ff; }
+        .quiz-btn .q-emoji { font-size: 2.3rem; }
+        .quiz-btn .q-word { font-size: 1rem; font-weight: 900; color: var(--text-main); }
+        .quiz-btn .q-char { font-size: 2.5rem; font-weight: 900; color: var(--text-main); line-height: 1.1; }
+        .quiz-btn.correct { background: #d1fae5; border-color: #10b981; }
+        .quiz-btn.wrong { background: #ffe4e6; border-color: #fb7185; opacity: 0.72; }
+
+        .reward-box {
+            margin-top: 0.85rem;
+            padding: 0.85rem;
+            border-radius: 1.2rem;
+            background: #ecfdf5;
+            border: 2px solid #6ee7b7;
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #065f46;
+            animation: popIn 0.25s ease forwards;
+        }
+
+        /* مربع مشاركة الطالب */
+        .participation-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-top: 0.65rem;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+            border: 2px solid #c7d2fe;
+            background: #eef2ff;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .text-input:focus {
+            border-color: var(--indigo);
+            background: #fff;
+        }
+
+        /* الشهادة */
+        .certificate-card {
+            background: #fff;
+            border: 10px double #f59e0b;
+            border-radius: 2rem;
+            padding: 2rem 1.25rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.1rem;
+        }
+
+        .cert-name-input {
+            width: 100%;
+            max-width: 24rem;
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            background: #fffbeb;
+            border: none;
+            border-bottom: 4px solid #f59e0b;
+            border-radius: 1rem;
+            padding: 0.6rem 1rem;
+            outline: none;
+        }
+
+        /* بطاقة صوت التصفيق العائمة والمتحركة */
+        .floating-applause {
+            position: fixed;
+            bottom: 1rem;
+            left: 1rem;
+            z-index: 65;
+        }
+
+        .floating-applause-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border: 2px solid #7dd3fc;
+            border-radius: 999px;
+            padding: 0.4rem 0.95rem 0.4rem 0.5rem;
+            box-shadow: 0 12px 28px rgba(2, 132, 199, 0.22);
+            animation: softSway 3.8s ease-in-out infinite;
+        }
+
+        .clap-trigger {
+            position: relative;
+            width: 3.1rem;
+            height: 3.1rem;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #38bdf8, #6366f1);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.55rem;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+            transition: transform 0.12s ease;
+        }
+
+        .clap-trigger:hover { transform: scale(1.06); }
+        .clap-trigger:active { transform: scale(0.95); }
+
+        .wave-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 999px;
+            border: 3px solid #38bdf8;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .is-clapping .wave-ring-1 { animation: waveExpand 0.9s ease-out infinite; }
+        .is-clapping .wave-ring-2 { animation: waveExpand 0.9s ease-out 0.3s infinite; }
+        .is-clapping .clap-icon { animation: clapPop 0.32s ease-in-out infinite alternate; }
+
+        /* شريط كلمة بطل فقط */
+        .toast-banner {
+            position: fixed;
+            top: 5.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 95;
+            pointer-events: none;
+        }
+
+        .toast-pill {
+            background: rgba(15, 23, 42, 0.95);
+            color: #fff;
+            font-size: 2.2rem;
+            font-weight: 900;
+            padding: 0.7rem 2.2rem;
+            border-radius: 999px;
+            border: 4px solid #fcd34d;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            animation: popIn 0.25s ease forwards;
+        }
+
+        /* طبقة قلم المعلم والطالب الشفافة فوق الشاشة */
+        #overlayCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 60;
+            touch-action: none;
+        }
+
+        .overlay-toolbar {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            left: 1rem;
+            z-index: 75;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border: 2px solid #a5b4fc;
+            border-radius: 1.25rem;
+            padding: 0.65rem;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+        }
+
+        .confetti-piece {
+            position: fixed;
+            top: -40px;
+            z-index: 90;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+
+        /* حركات سلسة */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+        @keyframes softSway {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-4px) rotate(-1.2deg); }
+            75% { transform: translateY(-4px) rotate(1.2deg); }
+        }
+        @keyframes waveExpand {
+            0% { transform: scale(0.95); opacity: 0.85; }
+            100% { transform: scale(1.85); opacity: 0; }
+        }
+        @keyframes clapPop {
+            0% { transform: scale(1) rotate(-8deg); }
+            100% { transform: scale(1.22) rotate(8deg); }
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.86); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg) scale(0.9); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(540deg) scale(1.1); opacity: 0; }
+        }
+
+        .animate-pop { animation: popIn 0.28s ease forwards; }
+
+        /* استجابة الشاشات المتوسطة والكبيرة */
+        @media (min-width: 640px) {
+            .letters-grid { grid-template-columns: repeat(4, 1fr); }
+            .examples-grid { grid-template-columns: repeat(4, 1fr); }
+            .quiz-options-words { grid-template-columns: repeat(3, 1fr); }
+            .hero-char-box { width: 14.5rem; height: 14.5rem; font-size: 9rem; }
+            .participation-row { flex-direction: row; align-items: center; }
+            .overlay-toolbar { left: auto; max-width: 44rem; }
+        }
+
+        @media (min-width: 900px) {
+            .guide-hero { grid-template-columns: 1fr 18rem; }
+            .letters-grid { grid-template-columns: repeat(7, 1fr); }
+            .activities-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* اعدادات الطباعة للشهادة */
+        @media print {
+            body { background: #fff !important; padding: 0 !important; }
+            header, .floating-applause, .overlay-toolbar, #overlayCanvas, #confettiContainer, #toastBanner, .no-print {
+                display: none !important;
+            }
+            main { max-width: 100% !important; padding: 0 !important; }
+            #view-certificate { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- حاوية قصاصات الاحتفال -->
+    <div id="confettiContainer" aria-hidden="true"></div>
+
+    <!-- شريط التشجيع المرئي السريع (كلمة بطل! فقط) -->
+    <div id="toastBanner" class="toast-banner hidden">
+        <div class="toast-pill">
+            <span id="toastIcon">👏</span>
+            <span id="toastText">بطل!</span>
+        </div>
+    </div>
+
+    <!-- بطاقة صوت التصفيق العائمة والمتحركة -->
+    <div id="floatingApplauseWidget" class="floating-applause no-print">
+        <div class="floating-applause-pill">
+            <button type="button" id="floatingClapBtn" onclick="testAudio()" class="clap-trigger" aria-label="اختبار التصفيق">
+                <span class="wave-ring wave-ring-1"></span>
+                <span class="wave-ring wave-ring-2"></span>
+                <span class="clap-icon">👏</span>
+            </button>
+            <div style="display:flex; flex-direction:column; gap:0.1rem;">
+                <button type="button" onclick="testAudio()" style="border:none; background:none; cursor:pointer; font-weight:900; font-size:0.88rem; color:#075985; text-align:right;">
+                    اختبار التصفيق
+                </button>
+                <button type="button" onclick="triggerCustomApplauseUpload()" style="border:none; background:none; cursor:pointer; font-weight:700; font-size:0.74rem; color:#92400e; text-align:right;">
+                    📁 رفع صوت MP3
+                </button>
+                <span id="floatingHeroBadge" class="hidden" style="font-size:0.8rem; font-weight:900; color:#059669;">بطل!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- طبقة قلم المعلم والطالب الشفافة فوق الشاشة -->
+    <canvas id="overlayCanvas" class="hidden" style="pointer-events:none;"></canvas>
+
+    <!-- شريط ادوات قلم المعلم والطالب -->
+    <div id="overlayToolbar" class="overlay-toolbar hidden no-print">
+        <span class="badge badge-purple">✏️ قلم المعلم والطالب</span>
+        <button type="button" onclick="setOverlayColor('#EF4444')" class="color-dot" style="background:#EF4444;" title="أحمر"></button>
+        <button type="button" onclick="setOverlayColor('#2563EB')" class="color-dot" style="background:#2563EB;" title="أزرق"></button>
+        <button type="button" onclick="setOverlayColor('#10B981')" class="color-dot" style="background:#10B981;" title="أخضر"></button>
+        <button type="button" onclick="setOverlayColor('#F59E0B')" class="color-dot" style="background:#F59E0B;" title="برتقالي"></button>
+        <button type="button" onclick="setOverlayColor('#9333EA')" class="color-dot" style="background:#9333EA;" title="بنفسجي"></button>
+
+        <select id="overlaySizeSelect" onchange="setOverlayStrokeWidth(this.value)" class="select-control" aria-label="سماكة القلم">
+            <option value="3">رفيع</option>
+            <option value="4" selected>متوسط</option>
+            <option value="8">عريض</option>
+        </select>
+
+        <button type="button" id="overlayEraserBtn" onclick="setOverlayEraser()" class="btn btn-white">🧹 ممحاة</button>
+        <button type="button" onclick="undoOverlayStroke()" class="btn btn-white">↩️ تراجع</button>
+        <button type="button" onclick="stampHeroStar()" class="btn btn-amber">⭐ ختم نجمة</button>
+        <button type="button" onclick="clearOverlayCanvas()" class="btn btn-rose">🗑️ مسح</button>
+        <button type="button" onclick="toggleOverlayMode()" class="btn" style="background:#0f172a; color:#fff;">إغلاق</button>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <header class="no-print">
+        <div class="header-inner">
+            <div class="header-row">
+                <div class="brand">
+                    <div class="brand-logo">🦸‍♂️</div>
+                    <div>
+                        <h1>بطل الروضة <span style="color:var(--primary); font-size:0.85rem;">- مذكرة الحروف العربية التفاعلية</span></h1>
+                        <p id="pageIndicator">صفحة 1 من 31 - دليل المعلم وولي الأمر</p>
+                    </div>
+                </div>
+
+                <div class="toolbar-group">
+                    <button type="button" onclick="testAudio()" class="btn btn-sky">
+                        <span>👏</span>
+                        <span>اختبار التصفيق</span>
+                        <span id="audioStatusBadgeHeader" class="badge" style="background:#fff; color:#075985; padding:0.1rem 0.5rem; font-size:0.72rem;">جاهز</span>
+                    </button>
+                    <button type="button" onclick="triggerCustomApplauseUpload()" class="btn btn-amber">📁 رفع صوت خاص</button>
+                    <input type="file" id="customApplauseInput" accept="audio/*" class="hidden" onchange="handleCustomApplauseUpload(event)">
+                    <button type="button" id="overlayToggleBtn" onclick="toggleOverlayMode()" class="btn btn-indigo">✏️ قلم المعلم والطالب</button>
+                </div>
+            </div>
+
+            <div class="header-row nav-row">
+                <div class="toolbar-group">
+                    <button type="button" id="nav-guide" onclick="navigateTo('guide')" class="btn btn-amber">📘 الدليل</button>
+                    <button type="button" id="nav-grid" onclick="navigateTo('grid')" class="btn btn-purple-soft">🔤 لوحة الحروف</button>
+                    <button type="button" id="nav-letter" onclick="navigateTo('letter', currentLetterIndex)" class="btn btn-pink-soft">✍️ صفحة الحرف</button>
+                    <button type="button" id="nav-certificate" onclick="navigateTo('certificate')" class="btn btn-emerald">🏆 الشهادة</button>
+                </div>
+
+                <div class="toolbar-group">
+                    <button type="button" onclick="goPrevPage()" class="btn btn-white">▶ السابق</button>
+                    <button type="button" onclick="goNextPage()" class="btn btn-primary">التالي ◀</button>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div id="topProgressBar" class="progress-fill"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main>
+        <!-- الصفحة 1: دليل المعلم وولي الأمر -->
+        <section id="view-guide" class="section-stack animate-pop">
+            <div class="card guide-hero">
+                <div>
+                    <span class="badge badge-amber">🌟 تأسيس جميع حروف اللغة العربية بدون حركات</span>
+                    <h2>دليل المعلم وولي الأمر</h2>
+                    <p>
+                        مرحبا بكم في مذكرة <strong>بطل الروضة</strong> التفاعلية. تضم المذكرة جميع حروف اللغة العربية الثمانية والعشرين من حرف الألف (أ) إلى حرف الياء بدون حركات تشكيلية، مع بطاقة بارزة لكل حرف، وأربعة أمثلة واضحة، ونشاطين تفاعليين بـ 6 خيارات لكل منهما، وسبورة تتبع خفيفة وسلسة، وقلم لمشاركة الطالب، وصوت تصفيق تشجيعي متحرك مع كلمة بطل.
+                    </p>
+                    <div class="toolbar-group" style="margin-top:1rem;">
+                        <button type="button" onclick="navigateTo('grid')" class="btn btn-primary" style="padding:0.75rem 1.4rem; font-size:1rem;">ابدأ من لوحة الحروف ◀</button>
+                        <button type="button" onclick="testAudio()" class="btn btn-sky">
+                            👏 اختبار التصفيق
+                            <span id="audioStatusBadgeGuide" class="badge" style="background:#fff; color:#075985; padding:0.1rem 0.5rem; font-size:0.72rem;">جاهز</span>
+                        </button>
+                        <button type="button" onclick="triggerCustomApplauseUpload()" class="btn btn-amber">📁 رفع صوت تصفيق خاص</button>
+                        <button type="button" id="clearCustomApplauseBtn" onclick="clearCustomApplause()" class="btn btn-rose hidden">استعادة التصفيق الافتراضي</button>
+                    </div>
+                    <p id="customApplauseStatus" class="hidden" style="color:var(--emerald); font-size:0.85rem; font-weight:800; margin-top:0.5rem;">✓ تم تفعيل ملف التصفيق الخاص وحفظه</p>
+                </div>
+
+                <div class="progress-card">
+                    <div style="font-size:2.6rem;">🏆</div>
+                    <h3 style="font-weight:900; color:#4c1d95;">تقدم البطل</h3>
+                    <div class="progress-number"><span id="guideCompletedCount">0</span> / 28</div>
+                    <div class="progress-track" style="height:0.65rem; background:#fff; border:1px solid #ddd6fe;">
+                        <div id="guideProgressBar" class="progress-fill" style="width:0%;"></div>
+                    </div>
+                    <p id="guideProgressPercent" style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">نسبة الإنجاز: 0%</p>
+                    <button type="button" onclick="resetAllProgress()" style="border:none; background:none; color:var(--rose); font-weight:800; font-size:0.8rem; cursor:pointer; text-decoration:underline;">
+                        إعادة ضبط التقدم
+                    </button>
+                </div>
+            </div>
+
+            <div class="guide-grid">
+                <div class="guide-item" style="border-color:#bae6fd;">
+                    <h3><span class="step-num" style="background:#e0f2fe; color:#0369a1;">1</span>بطاقة حرف بارزة بدون حركات</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted); font-weight:600;">يبدأ كل درس بحرف ضخم وبارز بدون حركات تشكيلية مع كتابة الألف بالهمزة (أ) وأربعة أمثلة واضحة.</p>
+                </div>
+                <div class="guide-item" style="border-color:#fbcfe8;">
+                    <h3><span class="step-num" style="background:#fce7f3; color:#be185d;">2</span>نشاطان بـ 6 خيارات</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted); font-weight:600;">يحتوي كل درس على نشاط الكلمة الصحيحة من 6 خيارات ونشاط اكتشاف الحرف من بين 6 حروف متشابهة.</p>
+                </div>
+                <div class="guide-item" style="border-color:#fde68a;">
+                    <h3><span class="step-num" style="background:#fef3c7; color:#b45309;">3</span>تصفيق متحرك للتشجيع فقط</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted); font-weight:600;">زر صوت التصفيق المتحرك يعرض كلمة بطل فقط مع صوت تصفيق جماعي واقعي وإمكانية رفع ملف MP3 خاص.</p>
+                </div>
+                <div class="guide-item" style="border-color:#a7f3d0;">
+                    <h3><span class="step-num" style="background:#d1fae5; color:#047857;">4</span>قلم خفيف وسلس وشهادة</h3>
+                    <p style="font-size:0.9rem; color:var(--text-muted); font-weight:600;">سبورة تتبع وقلم معلم وطالب باستجابة سريعة وحفظ تلقائي للإنجازات مع شهادة بطل الروضة للطباعة.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- الصفحة 2: لوحة الحروف الـ 28 -->
+        <section id="view-grid" class="section-stack hidden animate-pop">
+            <div class="card" style="border-color:#e9d5ff; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+                <div>
+                    <h2 style="font-size:1.6rem; font-weight:900;">لوحة جميع حروف اللغة العربية</h2>
+                    <p style="font-size:0.9rem; font-weight:700; color:var(--text-muted);">اضغط على أي حرف للانتقال مباشرة إلى صفحته الخاصة</p>
+                </div>
+                <span class="badge badge-purple">28 حرفا بدون حركات</span>
+            </div>
+            <div id="lettersGridContainer" class="letters-grid"></div>
+        </section>
+
+        <!-- الصفحات 3 الى 30: درس لكل حرف -->
+        <section id="view-letter" class="section-stack hidden animate-pop">
+            <div class="hero-letter-card">
+                <div class="hero-letter-top">
+                    <span id="letterOrderBadge" class="badge badge-purple">الحرف 1 من 28</span>
+                    <button type="button" id="markCompletedBtn" onclick="toggleCurrentLetterCompletion()" class="btn btn-emerald">✓ إتمام الحرف</button>
+                </div>
+                <div id="letterBadgeChar" class="hero-char-box">أ</div>
+                <h2 id="letterTitleHeading" class="hero-letter-title">حرف الألف (أ)</h2>
+                <span class="badge" style="background:#fff; border:1px solid #e2e8f0; color:var(--text-muted);">تأمل شكل الحرف جيدا ثم تصفح الأمثلة وحل الأنشطة وتتبع الكتابة</span>
+            </div>
+
+            <div class="card" style="border-color:#bae6fd;">
+                <div class="featured-example">
+                    <div id="featuredExampleEmoji" class="featured-emoji">🦁</div>
+                    <div>
+                        <span class="badge badge-sky">المثال المختار</span>
+                        <div id="featuredExampleWord" class="featured-word">أسد</div>
+                        <p style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">اضغط على أي بطاقة بالأسفل لعرضها هنا</p>
+                    </div>
+                </div>
+                <h3 style="font-size:1.15rem; font-weight:900; margin-top:1rem;">✨ أربعة أمثلة تبدأ بحرف <span id="examplesLetterSpan" style="color:var(--primary);">أ</span></h3>
+                <div id="letterExamplesGrid" class="examples-grid"></div>
+            </div>
+
+            <div class="card" style="border-color:#e9d5ff;">
+                <div class="header-row">
+                    <div>
+                        <h3 style="font-size:1.25rem; font-weight:900;">✍️ سبورة تتبع الحرف</h3>
+                        <p style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">تتبع شكل الحرف بإصبعك أو القلم أو الفأرة بسلاسة</p>
+                    </div>
+                    <div class="toolbar-group">
+                        <button type="button" onclick="setTraceColor('#2563EB')" class="color-dot" style="background:#2563EB;" title="أزرق"></button>
+                        <button type="button" onclick="setTraceColor('#EF4444')" class="color-dot" style="background:#EF4444;" title="أحمر"></button>
+                        <button type="button" onclick="setTraceColor('#10B981')" class="color-dot" style="background:#10B981;" title="أخضر"></button>
+                        <button type="button" onclick="setTraceColor('#9333EA')" class="color-dot" style="background:#9333EA;" title="بنفسجي"></button>
+                        <select id="traceStrokeSize" onchange="updateTraceStroke()" class="select-control" aria-label="سماكة خط السبورة">
+                            <option value="3">رفيع</option>
+                            <option value="4" selected>متوسط</option>
+                            <option value="8">عريض</option>
+                        </select>
+                        <button type="button" id="traceEraserBtn" onclick="toggleTraceEraser()" class="btn btn-white">🧹 ممحاة</button>
+                        <button type="button" onclick="undoTraceStroke()" class="btn btn-white">↩️ تراجع</button>
+                        <button type="button" onclick="clearTraceCanvas()" class="btn btn-rose">🗑️ مسح</button>
+                    </div>
+                </div>
+                <div class="tracing-wrap">
+                    <canvas id="tracingCanvas" class="tracing-board"></canvas>
+                </div>
+            </div>
+
+            <div class="activities-grid">
+                <div class="card" style="border-color:#a7f3d0;">
+                    <div class="header-row">
+                        <h3 style="font-size:1.15rem; font-weight:900;">⭐ نشاط الكلمة الصحيحة</h3>
+                        <span class="badge badge-emerald">6 خيارات</span>
+                    </div>
+                    <p style="font-size:0.95rem; font-weight:800; color:#334155; margin-top:0.35rem;">اختر الكلمة أو الصورة التي تبدأ بحرف <span id="quizLetterSpan" style="color:var(--emerald);">أ</span>:</p>
+                    <div id="quizOptionsContainer" class="quiz-options-words"></div>
+                    <div id="quizRewardBox" class="reward-box hidden">👏 بطل!</div>
+                </div>
+
+                <div class="card" style="border-color:#fde68a;">
+                    <div class="header-row">
+                        <h3 style="font-size:1.15rem; font-weight:900;">🔍 نشاط اكتشف الحرف</h3>
+                        <span class="badge badge-amber">6 خيارات</span>
+                    </div>
+                    <p style="font-size:0.95rem; font-weight:800; color:#334155; margin-top:0.35rem;">اكتشف حرف <span id="findLetterSpan" style="color:var(--amber);">أ</span> من بين الحروف التالية:</p>
+                    <div id="findLetterOptionsContainer" class="quiz-options-letters"></div>
+                    <div id="findLetterRewardBox" class="reward-box hidden" style="background:#fffbeb; border-color:#fcd34d; color:#92400e;">👏 بطل!</div>
+                </div>
+            </div>
+
+            <div class="card" style="border-color:#c7d2fe;">
+                <div class="header-row">
+                    <h3 style="font-size:1.15rem; font-weight:900;">🧑‍🎓 مربع مشاركة الطالب</h3>
+                    <span id="savedResponseBadge" class="badge badge-emerald hidden">✓ محفوظ</span>
+                </div>
+                <p style="font-size:0.9rem; font-weight:700; color:var(--text-muted); margin-top:0.25rem;">اكتب كلمة تبدأ بحرف <span id="participationLetterSpan" style="color:var(--indigo); font-weight:900;">أ</span>:</p>
+                <div class="participation-row">
+                    <input id="studentAnswerInput" type="text" placeholder="اكتب إجابة البطل هنا..." class="text-input">
+                    <button type="button" onclick="submitStudentAnswer()" class="btn btn-indigo-solid">إرسال إجابة البطل</button>
+                    <button type="button" onclick="stampHeroStar()" class="btn btn-amber">⭐ ختم نجمة</button>
+                    <button type="button" onclick="toggleOverlayMode()" class="btn btn-indigo">✏️ قلم الشاشة</button>
+                </div>
+            </div>
+
+            <div class="header-row">
+                <button type="button" onclick="prevLetter()" class="btn btn-white" style="padding:0.75rem 1.25rem;">▶ الحرف السابق</button>
+                <button type="button" onclick="nextLetter()" class="btn btn-primary" style="padding:0.75rem 1.25rem;">الحرف التالي ◀</button>
+            </div>
+        </section>
+
+        <!-- الصفحة 31: شهادة بطل الروضة -->
+        <section id="view-certificate" class="hidden animate-pop">
+            <div class="certificate-card">
+                <div style="font-size:4.2rem;">🏆</div>
+                <span class="badge badge-amber">مذكرة بطل الروضة</span>
+                <h2 style="font-size:2.4rem; font-weight:900;">شهادة بطل الروضة</h2>
+                <p style="font-size:1.1rem; font-weight:700; color:var(--text-muted);">تمنح هذه الشهادة التقديرية للبطل:</p>
+                <input id="childNameInput" type="text" oninput="updateChildName(this.value)" placeholder="اكتب اسم البطل هنا" class="cert-name-input">
+                <p style="font-size:1.15rem; font-weight:800; color:#334155; max-width:34rem;">
+                    لجهوده الرائعة وتفاعله المميز في تعلم جميع حروف اللغة العربية
+                    <span style="display:block; margin-top:0.5rem; color:var(--emerald); font-weight:900;">
+                        الحروف المنجزة: <span id="certCompletedCount">0</span> من 28
+                    </span>
+                </p>
+                <div style="font-size:2.1rem; color:#f59e0b; letter-spacing:0.35rem;" aria-hidden="true">★★★★★</div>
+                <div class="toolbar-group no-print" style="margin-top:0.5rem;">
+                    <button type="button" onclick="window.print()" class="btn btn-emerald-solid" style="padding:0.75rem 1.4rem;">🖨️ طباعة الشهادة أو حفظها</button>
+                    <button type="button" onclick="celebrateHero()" class="btn btn-amber" style="padding:0.75rem 1.4rem;">👏 تحية البطل</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        /* بيانات جميع الحروف العربية الـ 28 بدون حركات ومع همزة الألف (أ) */
+        const LETTERS_DATA = [
+            { char: 'أ', name: 'الألف', examples: [{ word: 'أسد', emoji: '🦁' }, { word: 'أرنب', emoji: '🐇' }, { word: 'أناناس', emoji: '🍍' }, { word: 'أخطبوط', emoji: '🐙' }] },
+            { char: 'ب', name: 'الباء', examples: [{ word: 'بطة', emoji: '🦆' }, { word: 'بيت', emoji: '🏠' }, { word: 'برتقالة', emoji: '🍊' }, { word: 'باب', emoji: '🚪' }] },
+            { char: 'ت', name: 'التاء', examples: [{ word: 'تفاحة', emoji: '🍎' }, { word: 'تاج', emoji: '👑' }, { word: 'تمساح', emoji: '🐊' }, { word: 'تمر', emoji: '🌴' }] },
+            { char: 'ث', name: 'الثاء', examples: [{ word: 'ثعلب', emoji: '🦊' }, { word: 'ثور', emoji: '🐂' }, { word: 'ثلج', emoji: '❄️' }, { word: 'ثوب', emoji: '👘' }] },
+            { char: 'ج', name: 'الجيم', examples: [{ word: 'جمل', emoji: '🐪' }, { word: 'جزر', emoji: '🥕' }, { word: 'جرس', emoji: '🔔' }, { word: 'جبل', emoji: '⛰️' }] },
+            { char: 'ح', name: 'الحاء', examples: [{ word: 'حصان', emoji: '🐎' }, { word: 'حوت', emoji: '🐋' }, { word: 'حقيبة', emoji: '🎒' }, { word: 'حلزون', emoji: '🐌' }] },
+            { char: 'خ', name: 'الخاء', examples: [{ word: 'خروف', emoji: '🐑' }, { word: 'خبز', emoji: '🍞' }, { word: 'خفاش', emoji: '🦇' }, { word: 'خيمة', emoji: '⛺' }] },
+            { char: 'د', name: 'الدال', examples: [{ word: 'دب', emoji: '🧸' }, { word: 'دراجة', emoji: '🚲' }, { word: 'ديك', emoji: '🐓' }, { word: 'دفتر', emoji: '📓' }] },
+            { char: 'ذ', name: 'الذال', examples: [{ word: 'ذرة', emoji: '🌽' }, { word: 'ذئب', emoji: '🐺' }, { word: 'ذهب', emoji: '🥇' }, { word: 'ذيل', emoji: '🐕' }] },
+            { char: 'ر', name: 'الراء', examples: [{ word: 'رمان', emoji: '🍎' }, { word: 'ريشة', emoji: '🪶' }, { word: 'رجل', emoji: '🧍' }, { word: 'راكون', emoji: '🦝' }] },
+            { char: 'ز', name: 'الزاي', examples: [{ word: 'زرافة', emoji: '🦒' }, { word: 'زهرة', emoji: '🌸' }, { word: 'زيتون', emoji: '🫒' }, { word: 'زبدة', emoji: '🧈' }] },
+            { char: 'س', name: 'السين', examples: [{ word: 'سمكة', emoji: '🐟' }, { word: 'سيارة', emoji: '🚗' }, { word: 'ساعة', emoji: '⏰' }, { word: 'سفينة', emoji: '🚢' }] },
+            { char: 'ش', name: 'الشين', examples: [{ word: 'شمس', emoji: '☀️' }, { word: 'شجرة', emoji: '🌳' }, { word: 'شمعة', emoji: '🕯️' }, { word: 'شباك', emoji: '🪟' }] },
+            { char: 'ص', name: 'الصاد', examples: [{ word: 'صقر', emoji: '🦅' }, { word: 'صاروخ', emoji: '🚀' }, { word: 'صابون', emoji: '🧼' }, { word: 'صندوق', emoji: '📦' }] },
+            { char: 'ض', name: 'الضاد', examples: [{ word: 'ضفدع', emoji: '🐸' }, { word: 'ضرس', emoji: '🦷' }, { word: 'ضوء', emoji: '💡' }, { word: 'ضمادة', emoji: '🩹' }] },
+            { char: 'ط', name: 'الطاء', examples: [{ word: 'طائرة', emoji: '✈️' }, { word: 'طماطم', emoji: '🍅' }, { word: 'طائر', emoji: '🐦' }, { word: 'طبل', emoji: '🥁' }] },
+            { char: 'ظ', name: 'الظاء', examples: [{ word: 'ظبي', emoji: '🦌' }, { word: 'ظرف', emoji: '✉️' }, { word: 'ظل', emoji: '👤' }, { word: 'ظفر', emoji: '💅' }] },
+            { char: 'ع', name: 'العين', examples: [{ word: 'عصفور', emoji: '🐤' }, { word: 'عنب', emoji: '🍇' }, { word: 'عين', emoji: '👁️' }, { word: 'عسل', emoji: '🍯' }] },
+            { char: 'غ', name: 'الغين', examples: [{ word: 'غزال', emoji: '🦌' }, { word: 'غيمة', emoji: '☁️' }, { word: 'غراب', emoji: '🐦' }, { word: 'غسالة', emoji: '🧺' }] },
+            { char: 'ف', name: 'الفاء', examples: [{ word: 'فيل', emoji: '🐘' }, { word: 'فراولة', emoji: '🍓' }, { word: 'فراشة', emoji: '🦋' }, { word: 'فانوس', emoji: '🏮' }] },
+            { char: 'ق', name: 'القاف', examples: [{ word: 'قطة', emoji: '🐱' }, { word: 'قمر', emoji: '🌙' }, { word: 'قلم', emoji: '✏️' }, { word: 'قطار', emoji: '🚂' }] },
+            { char: 'ك', name: 'الكاف', examples: [{ word: 'كرة', emoji: '⚽' }, { word: 'كتاب', emoji: '📖' }, { word: 'كلب', emoji: '🐶' }, { word: 'كوب', emoji: '🥛' }] },
+            { char: 'ل', name: 'اللام', examples: [{ word: 'ليمون', emoji: '🍋' }, { word: 'لعبة', emoji: '🪁' }, { word: 'لبن', emoji: '🥛' }, { word: 'لؤلؤة', emoji: '🦪' }] },
+            { char: 'م', name: 'الميم', examples: [{ word: 'موز', emoji: '🍌' }, { word: 'مفتاح', emoji: '🔑' }, { word: 'مظلة', emoji: '☂️' }, { word: 'مركب', emoji: '⛵' }] },
+            { char: 'ن', name: 'النون', examples: [{ word: 'نحلة', emoji: '🐝' }, { word: 'نجمة', emoji: '⭐' }, { word: 'نمر', emoji: '🐯' }, { word: 'نخلة', emoji: '🌴' }] },
+            { char: 'هـ', name: 'الهاء', examples: [{ word: 'هلال', emoji: '🌙' }, { word: 'هدية', emoji: '🎁' }, { word: 'هرم', emoji: '🔺' }, { word: 'هاتف', emoji: '📱' }] },
+            { char: 'و', name: 'الواو', examples: [{ word: 'وردة', emoji: '🌹' }, { word: 'ورقة', emoji: '🍃' }, { word: 'وسادة', emoji: '🛏️' }, { word: 'وجه', emoji: '😊' }] },
+            { char: 'ي', name: 'الياء', examples: [{ word: 'يد', emoji: '✋' }, { word: 'يقطين', emoji: '🎃' }, { word: 'يمامة', emoji: '🕊️' }, { word: 'يوسفي', emoji: '🍊' }] }
+        ];
+
+        const SIMILAR_GROUPS = {
+            'أ': ['ب', 'ل', 'ك', 'د', 'ر'],
+            'ب': ['ت', 'ث', 'ن', 'ي', 'ف'],
+            'ت': ['ب', 'ث', 'ن', 'ي', 'ق'],
+            'ث': ['ب', 'ت', 'ن', 'ي', 'ش'],
+            'ج': ['ح', 'خ', 'ع', 'غ', 'م'],
+            'ح': ['ج', 'خ', 'ع', 'غ', 'د'],
+            'خ': ['ج', 'ح', 'غ', 'ز', 'ذ'],
+            'د': ['ذ', 'ر', 'ز', 'و', 'أ'],
+            'ذ': ['د', 'ر', 'ز', 'و', 'ن'],
+            'ر': ['ز', 'د', 'ذ', 'و', 'ن'],
+            'ز': ['ر', 'د', 'ذ', 'و', 'خ'],
+            'س': ['ش', 'ص', 'ض', 'ن', 'ب'],
+            'ش': ['س', 'ص', 'ض', 'ث', 'ت'],
+            'ص': ['ض', 'ط', 'ظ', 'س', 'ش'],
+            'ض': ['ص', 'ط', 'ظ', 'ش', 'ن'],
+            'ط': ['ظ', 'ص', 'ض', 'ك', 'ل'],
+            'ظ': ['ط', 'ص', 'ض', 'ذ', 'ز'],
+            'ع': ['غ', 'ح', 'ج', 'خ', 'م'],
+            'غ': ['ع', 'خ', 'ج', 'ح', 'ف'],
+            'ف': ['ق', 'غ', 'ب', 'ن', 'م'],
+            'ق': ['ف', 'ن', 'ت', 'ث', 'و'],
+            'ك': ['ل', 'ط', 'أ', 'د', 'م'],
+            'ل': ['أ', 'ك', 'ر', 'ن', 'ي'],
+            'م': ['هـ', 'ع', 'ح', 'ف', 'و'],
+            'ن': ['ب', 'ت', 'ث', 'ق', 'ي'],
+            'هـ': ['م', 'و', 'ت', 'د', 'ع'],
+            'و': ['ر', 'ز', 'د', 'ذ', 'ق'],
+            'ي': ['ب', 'ت', 'ث', 'ن', 'ل']
+        };
+
+        const PASTEL_CLASSES = ['bg-rose-soft', 'bg-sky-soft', 'bg-amber-soft', 'bg-emerald-soft', 'bg-purple-soft', 'bg-pink-soft', 'bg-indigo-soft'];
+        const STORAGE_KEY = 'batal_alrawdah_progress_offline_v1';
+        const APPLAUSE_KEY = 'batal_alrawdah_custom_applause_offline_v1';
+
+        let currentView = 'guide';
+        let currentLetterIndex = 0;
+        let completedLetters = [];
+        let studentAnswers = {};
+        let childName = '';
+
+        /* سبورة التتبع */
+        let traceCanvas, traceCtx, isTracing = false, traceColor = '#2563EB', traceStrokeWidth = 4, traceEraser = false;
+        let traceHistory = [], currentTracePath = [], tracePending = [], traceRafId = null;
+
+        /* قلم المعلم والطالب */
+        let overlayCanvas, overlayCtx, overlayActive = false, isOverlayDrawing = false, overlayColor = '#EF4444', overlayStrokeWidth = 4, overlayEraser = false;
+        let overlayHistory = [], currentOverlayPath = [], overlayPending = [], overlayRafId = null;
+
+        /* الصوت */
+        let audioCtx = null, audioUnlocked = false, generatedApplauseUrl = null, generatedApplauseAudio = null;
+        let customApplauseAudio = null, clapAnimTimeout = null, toastTimeout = null;
+
+        function loadSavedState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const p = JSON.parse(raw);
+                    completedLetters = Array.isArray(p.completedLetters) ? p.completedLetters : [];
+                    studentAnswers = p.studentAnswers && typeof p.studentAnswers === 'object' ? p.studentAnswers : {};
+                    childName = typeof p.childName === 'string' ? p.childName : '';
+                }
+            } catch (e) {}
+            const el = document.getElementById('childNameInput');
+            if (el) el.value = childName;
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ completedLetters, studentAnswers, childName }));
+            } catch (e) {}
+        }
+
+        function resetAllProgress() {
+            completedLetters = [];
+            studentAnswers = {};
+            childName = '';
+            saveState();
+            const el = document.getElementById('childNameInput');
+            if (el) el.value = '';
+            renderLettersGrid();
+            updateProgressUI();
+            if (currentView === 'letter') renderLetterPage(currentLetterIndex);
+            showToast('بطل!', '✨');
+        }
+
+        function updateProgressUI() {
+            const count = completedLetters.length;
+            const percent = Math.round((count / LETTERS_DATA.length) * 100);
+            document.getElementById('guideCompletedCount').textContent = count;
+            document.getElementById('guideProgressBar').style.width = `${percent}%`;
+            document.getElementById('guideProgressPercent').textContent = `نسبة الإنجاز: ${percent}%`;
+            document.getElementById('certCompletedCount').textContent = count;
+        }
+
+        function navigateTo(view, letterIdx = currentLetterIndex) {
+            currentView = view;
+            ['guide', 'grid', 'letter', 'certificate'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+                document.getElementById(`nav-${v}`).classList.toggle('btn-active', v === view);
+            });
+
+            const indicator = document.getElementById('pageIndicator');
+            const topBar = document.getElementById('topProgressBar');
+            let pageNum = 1;
+
+            if (view === 'guide') {
+                pageNum = 1;
+                indicator.textContent = 'صفحة 1 من 31 - دليل المعلم وولي الأمر';
+                updateProgressUI();
+            } else if (view === 'grid') {
+                pageNum = 2;
+                indicator.textContent = 'صفحة 2 من 31 - لوحة الحروف';
+                renderLettersGrid();
+            } else if (view === 'letter') {
+                currentLetterIndex = Math.max(0, Math.min(LETTERS_DATA.length - 1, letterIdx));
+                pageNum = 3 + currentLetterIndex;
+                indicator.textContent = `صفحة ${pageNum} من 31 - حرف ${LETTERS_DATA[currentLetterIndex].name}`;
+                renderLetterPage(currentLetterIndex);
+                setTimeout(resizeTracingCanvas, 40);
+            } else if (view === 'certificate') {
+                pageNum = 31;
+                indicator.textContent = 'صفحة 31 من 31 - شهادة بطل الروضة';
+                updateProgressUI();
+            }
+
+            topBar.style.width = `${Math.round((pageNum / 31) * 100)}%`;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goPrevPage() {
+            if (currentView === 'grid') navigateTo('guide');
+            else if (currentView === 'letter') currentLetterIndex === 0 ? navigateTo('grid') : navigateTo('letter', currentLetterIndex - 1);
+            else if (currentView === 'certificate') navigateTo('letter', LETTERS_DATA.length - 1);
+        }
+
+        function goNextPage() {
+            if (currentView === 'guide') navigateTo('grid');
+            else if (currentView === 'grid') navigateTo('letter', 0);
+            else if (currentView === 'letter') currentLetterIndex === LETTERS_DATA.length - 1 ? navigateTo('certificate') : navigateTo('letter', currentLetterIndex + 1);
+        }
+
+        function prevLetter() { currentLetterIndex > 0 ? navigateTo('letter', currentLetterIndex - 1) : navigateTo('grid'); }
+        function nextLetter() { currentLetterIndex < LETTERS_DATA.length - 1 ? navigateTo('letter', currentLetterIndex + 1) : navigateTo('certificate'); }
+
+        function renderLettersGrid() {
+            const container = document.getElementById('lettersGridContainer');
+            container.innerHTML = '';
+            LETTERS_DATA.forEach((item, index) => {
+                const isDone = completedLetters.includes(item.char);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `letter-tile ${PASTEL_CLASSES[index % PASTEL_CLASSES.length]}`;
+                btn.onclick = () => navigateTo('letter', index);
+                btn.innerHTML = `
+                    ${isDone ? '<span class="tile-star">★</span>' : ''}
+                    <span class="tile-char">${item.char}</span>
+                    <span class="tile-emoji">${item.examples[0].emoji}</span>
+                    <span class="tile-word">${item.examples[0].word}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function renderLetterPage(index) {
+            const data = LETTERS_DATA[index];
+            document.getElementById('letterBadgeChar').textContent = data.char;
+            document.getElementById('letterOrderBadge').textContent = `الحرف ${index + 1} من 28`;
+            document.getElementById('letterTitleHeading').textContent = `حرف ${data.name} (${data.char})`;
+            document.getElementById('examplesLetterSpan').textContent = data.char;
+            document.getElementById('quizLetterSpan').textContent = data.char;
+            document.getElementById('findLetterSpan').textContent = data.char;
+            document.getElementById('participationLetterSpan').textContent = data.char;
+
+            updateCompletionButtonUI(data.char);
+            selectFeaturedExample(data.examples[0]);
+
+            const exGrid = document.getElementById('letterExamplesGrid');
+            exGrid.innerHTML = '';
+            data.examples.forEach((ex, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `example-btn ${PASTEL_CLASSES[i % PASTEL_CLASSES.length]}`;
+                btn.onclick = () => selectFeaturedExample(ex);
+                btn.innerHTML = `<span class="ex-emoji">${ex.emoji}</span><span class="ex-word">${ex.word}</span>`;
+                exGrid.appendChild(btn);
+            });
+
+            document.getElementById('studentAnswerInput').value = studentAnswers[data.char] || '';
+            document.getElementById('savedResponseBadge').classList.toggle('hidden', !studentAnswers[data.char]);
+
+            traceHistory = [];
+            redrawTracingHistory();
+            renderLetterQuiz(index);
+            renderFindLetterQuiz(index);
+        }
+
+        function selectFeaturedExample(ex) {
+            document.getElementById('featuredExampleEmoji').textContent = ex.emoji;
+            document.getElementById('featuredExampleWord').textContent = ex.word;
+        }
+
+        function updateCompletionButtonUI(char) {
+            const btn = document.getElementById('markCompletedBtn');
+            const isDone = completedLetters.includes(char);
+            btn.textContent = isDone ? '★ تم الإنجاز' : '✓ إتمام الحرف';
+            btn.className = isDone ? 'btn btn-emerald-solid' : 'btn btn-emerald';
+        }
+
+        function markLetterDone(char) {
+            if (!completedLetters.includes(char)) {
+                completedLetters.push(char);
+                saveState();
+                updateProgressUI();
+            }
+            updateCompletionButtonUI(char);
+        }
+
+        function toggleCurrentLetterCompletion() {
+            const char = LETTERS_DATA[currentLetterIndex].char;
+            if (completedLetters.includes(char)) {
+                completedLetters = completedLetters.filter(c => c !== char);
+                saveState();
+                updateProgressUI();
+                updateCompletionButtonUI(char);
+            } else {
+                markLetterDone(char);
+                celebrateHero();
+            }
+        }
+
+        function renderLetterQuiz(index) {
+            const container = document.getElementById('quizOptionsContainer');
+            const reward = document.getElementById('quizRewardBox');
+            container.innerHTML = '';
+            reward.classList.add('hidden');
+
+            const target = LETTERS_DATA[index];
+            const options = [{ item: target.examples[0], isCorrect: true }];
+            const used = new Set([index]);
+            while (options.length < 6) {
+                const r = Math.floor(Math.random() * LETTERS_DATA.length);
+                if (!used.has(r)) { used.add(r); options.push({ item: LETTERS_DATA[r].examples[0], isCorrect: false }); }
+            }
+            options.sort(() => Math.random() - 0.5);
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'quiz-btn';
+                btn.innerHTML = `<span class="q-emoji">${opt.item.emoji}</span><span class="q-word">${opt.item.word}</span>`;
+                btn.onclick = () => {
+                    if (opt.isCorrect) {
+                        btn.classList.add('correct');
+                        reward.classList.remove('hidden');
+                        markLetterDone(target.char);
+                        celebrateHero();
+                    } else {
+                        btn.classList.add('wrong');
+                    }
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function renderFindLetterQuiz(index) {
+            const container = document.getElementById('findLetterOptionsContainer');
+            const reward = document.getElementById('findLetterRewardBox');
+            container.innerHTML = '';
+            reward.classList.add('hidden');
+
+            const targetChar = LETTERS_DATA[index].char;
+            const distractors = SIMILAR_GROUPS[targetChar] || ['ب', 'ت', 'د', 'ر', 'س'];
+            const options = [{ char: targetChar, isCorrect: true }, ...distractors.slice(0, 5).map(c => ({ char: c, isCorrect: false }))];
+            options.sort(() => Math.random() - 0.5);
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'quiz-btn';
+                btn.innerHTML = `<span class="q-char">${opt.char}</span>`;
+                btn.onclick = () => {
+                    if (opt.isCorrect) {
+                        btn.classList.add('correct');
+                        reward.classList.remove('hidden');
+                        markLetterDone(targetChar);
+                        celebrateHero();
+                    } else {
+                        btn.classList.add('wrong');
+                    }
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function submitStudentAnswer() {
+            const val = document.getElementById('studentAnswerInput').value.trim();
+            if (!val) return;
+            const char = LETTERS_DATA[currentLetterIndex].char;
+            studentAnswers[char] = val;
+            document.getElementById('savedResponseBadge').classList.remove('hidden');
+            markLetterDone(char);
+            celebrateHero();
+        }
+
+        function updateChildName(val) { childName = val; saveState(); }
+
+        /* === صوت التصفيق البشري الجماعي (WAV مدمج + MP3 خاص) === */
+        function setAudioStatus(text) {
+            const h = document.getElementById('audioStatusBadgeHeader');
+            const g = document.getElementById('audioStatusBadgeGuide');
+            if (h) h.textContent = text;
+            if (g) g.textContent = text;
+        }
+
+        function getAudioContext() {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            if (!audioCtx) audioCtx = new Ctx();
+            return audioCtx;
+        }
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            try {
+                const ctx = getAudioContext();
+                if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+                if (!generatedApplauseUrl) {
+                    generatedApplauseUrl = buildApplauseWavBlobUrl();
+                    generatedApplauseAudio = new Audio(generatedApplauseUrl);
+                    generatedApplauseAudio.preload = 'auto';
+                }
+                audioUnlocked = true;
+                setAudioStatus('جاهز');
+            } catch (e) {}
+        }
+
+        function buildApplauseWavBlobUrl() {
+            const sampleRate = 22050, durationSec = 1.65;
+            const numSamples = Math.floor(sampleRate * durationSec);
+            const buffer = new Float32Array(numSamples);
+
+            for (let p = 0; p < 12; p++) {
+                const startDelay = 0.02 + Math.random() * 0.22;
+                const claps = 4 + Math.floor(Math.random() * 3);
+                const interval = 0.16 + Math.random() * 0.09;
+                const toneFreq = 900 + Math.random() * 1700;
+                const w0 = 2 * Math.PI * (toneFreq / sampleRate);
+                const alpha = Math.sin(w0) / 2.2;
+                const b0 = alpha, b2 = -alpha, a0 = 1 + alpha, a1 = -2 * Math.cos(w0), a2 = 1 - alpha;
+
+                for (let c = 0; c < claps; c++) {
+                    const startTime = startDelay + c * interval + (Math.random() - 0.5) * 0.04;
+                    const startIdx = Math.floor(startTime * sampleRate);
+                    const pulseLen = Math.floor(sampleRate * 0.095);
+                    if (startIdx < 0 || startIdx >= numSamples) continue;
+
+                    const progress = startTime / durationSec;
+                    const envCrowd = progress < 0.18 ? 0.55 + (progress / 0.18) * 0.45 : Math.max(0.18, 1 - (progress - 0.18) * 0.85);
+                    const amp = (0.22 + Math.random() * 0.16) * envCrowd;
+                    let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+
+                    for (let i = 0; i < pulseLen && (startIdx + i) < numSamples; i++) {
+                        const atk = i < 65 ? i / 65 : 1;
+                        const env = atk * Math.pow(1 - i / pulseLen, 3.6);
+                        const x0 = (Math.random() * 2 - 1) * env;
+                        const y0 = (b0 * x0 + b2 * x2 - a1 * y1 - a2 * y2) / a0;
+                        x2 = x1; x1 = x0; y2 = y1; y1 = y0;
+                        buffer[startIdx + i] += y0 * amp;
+                    }
+                }
+            }
+
+            const delay = Math.floor(sampleRate * 0.065);
+            for (let i = delay; i < numSamples; i++) buffer[i] += buffer[i - delay] * 0.24;
+
+            let maxVal = 0.01;
+            for (let i = 0; i < numSamples; i++) { const a = Math.abs(buffer[i]); if (a > maxVal) maxVal = a; }
+            const norm = 0.88 / maxVal;
+
+            const wav = new ArrayBuffer(44 + numSamples * 2);
+            const v = new DataView(wav);
+            const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+            ws(0, 'RIFF'); v.setUint32(4, 36 + numSamples * 2, true); ws(8, 'WAVE'); ws(12, 'fmt ');
+            v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+            v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true);
+            v.setUint16(32, 2, true); v.setUint16(34, 16, true); ws(36, 'data'); v.setUint32(40, numSamples * 2, true);
+
+            let o = 44;
+            for (let i = 0; i < numSamples; i++) {
+                const s = Math.max(-1, Math.min(1, buffer[i] * norm));
+                v.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+                o += 2;
+            }
+            return URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
+        }
+
+        function playApplauseSound() {
+            setAudioStatus('يعمل...');
+            const ctx = getAudioContext();
+            if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+            if (customApplauseAudio) {
+                try {
+                    customApplauseAudio.currentTime = 0;
+                    const p = customApplauseAudio.play();
+                    if (p && p.then) {
+                        p.then(() => setTimeout(() => setAudioStatus('جاهز'), 1500)).catch(playDefaultWav);
+                        return;
+                    }
+                    setTimeout(() => setAudioStatus('جاهز'), 1500);
+                    return;
+                } catch (e) {}
+            }
+            playDefaultWav();
+        }
+
+        function playDefaultWav() {
+            try {
+                if (!generatedApplauseUrl) generatedApplauseUrl = buildApplauseWavBlobUrl();
+                if (!generatedApplauseAudio) { generatedApplauseAudio = new Audio(generatedApplauseUrl); generatedApplauseAudio.preload = 'auto'; }
+                generatedApplauseAudio.currentTime = 0;
+                const p = generatedApplauseAudio.play();
+                if (p && p.then) p.then(() => setTimeout(() => setAudioStatus('جاهز'), 1500)).catch(() => setTimeout(() => setAudioStatus('جاهز'), 1500));
+                else setTimeout(() => setAudioStatus('جاهز'), 1500);
+            } catch (e) { setTimeout(() => setAudioStatus('جاهز'), 1500); }
+        }
+
+        function triggerCustomApplauseUpload() { document.getElementById('customApplauseInput').click(); }
+
+        function handleCustomApplauseUpload(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const url = ev.target.result;
+                customApplauseAudio = new Audio(url);
+                try { localStorage.setItem(APPLAUSE_KEY, url); } catch (err) {}
+                document.getElementById('customApplauseStatus').classList.remove('hidden');
+                document.getElementById('clearCustomApplauseBtn').classList.remove('hidden');
+                celebrateHero();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function loadCustomApplause() {
+            try {
+                const saved = localStorage.getItem(APPLAUSE_KEY);
+                if (saved) {
+                    customApplauseAudio = new Audio(saved);
+                    document.getElementById('customApplauseStatus').classList.remove('hidden');
+                    document.getElementById('clearCustomApplauseBtn').classList.remove('hidden');
+                }
+            } catch (e) {}
+        }
+
+        function clearCustomApplause() {
+            customApplauseAudio = null;
+            try { localStorage.removeItem(APPLAUSE_KEY); } catch (e) {}
+            document.getElementById('customApplauseStatus').classList.add('hidden');
+            document.getElementById('clearCustomApplauseBtn').classList.add('hidden');
+            setAudioStatus('جاهز');
+        }
+
+        function testAudio() { celebrateHero(); }
+
+        function celebrateHero() {
+            playApplauseSound();
+            const btn = document.getElementById('floatingClapBtn');
+            const badge = document.getElementById('floatingHeroBadge');
+            if (btn) btn.classList.add('is-clapping');
+            if (badge) badge.classList.remove('hidden');
+            clearTimeout(clapAnimTimeout);
+            clapAnimTimeout = setTimeout(() => {
+                if (btn) btn.classList.remove('is-clapping');
+                if (badge) badge.classList.add('hidden');
+            }, 1700);
+            showToast('بطل!', '👏');
+            triggerConfetti();
+        }
+
+        function showToast(text, icon = '👏') {
+            document.getElementById('toastText').textContent = text;
+            document.getElementById('toastIcon').textContent = icon;
+            const banner = document.getElementById('toastBanner');
+            banner.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => banner.classList.add('hidden'), 1600);
+        }
+
+        function triggerConfetti() {
+            const c = document.getElementById('confettiContainer');
+            const icons = ['👏', '⭐', '🌟', '🎉', '✨'];
+            for (let i = 0; i < 16; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-piece';
+                el.style.fontSize = '1.8rem';
+                el.textContent = icons[i % icons.length];
+                el.style.left = `${Math.random() * 94}%`;
+                el.style.animationDuration = `${1.2 + Math.random() * 1.1}s`;
+                c.appendChild(el);
+                setTimeout(() => el.remove(), 2300);
+            }
+        }
+
+        /* === سبورة التتبع الخفيفة === */
+        function getCanvasPoint(canvas, e) {
+            const r = canvas.getBoundingClientRect();
+            return { x: (e.clientX - r.left) * (canvas.width / r.width), y: (e.clientY - r.top) * (canvas.height / r.height) };
+        }
+
+        function initTracingCanvas() {
+            traceCanvas = document.getElementById('tracingCanvas');
+            traceCtx = traceCanvas.getContext('2d', { desynchronized: true });
+            resizeTracingCanvas();
+
+            traceCanvas.addEventListener('pointerdown', e => {
+                traceCanvas.setPointerCapture(e.pointerId);
+                isTracing = true;
+                const pos = getCanvasPoint(traceCanvas, e);
+                const col = traceEraser ? '#f8fafc' : traceColor;
+                const w = traceEraser ? 22 : traceStrokeWidth;
+                currentTracePath = [{ x: pos.x, y: pos.y, color: col, width: w }];
+                tracePending = [pos];
+                traceCtx.save();
+                traceCtx.lineCap = 'round'; traceCtx.lineJoin = 'round';
+                traceCtx.strokeStyle = col; traceCtx.lineWidth = w;
+                traceCtx.beginPath(); traceCtx.moveTo(pos.x, pos.y); traceCtx.lineTo(pos.x + 0.1, pos.y + 0.1); traceCtx.stroke();
+                traceCtx.restore();
+            });
+
+            traceCanvas.addEventListener('pointermove', e => {
+                if (!isTracing) return;
+                const pos = getCanvasPoint(traceCanvas, e);
+                tracePending.push(pos);
+                currentTracePath.push({ x: pos.x, y: pos.y, color: traceEraser ? '#f8fafc' : traceColor, width: traceEraser ? 22 : traceStrokeWidth });
+                if (!traceRafId) traceRafId = requestAnimationFrame(flushTracePoints);
+            });
+
+            const stop = () => {
+                if (!isTracing) return;
+                isTracing = false;
+                if (traceRafId) { cancelAnimationFrame(traceRafId); traceRafId = null; }
+                flushTracePoints();
+                if (currentTracePath.length) { traceHistory.push(currentTracePath); currentTracePath = []; }
+            };
+            traceCanvas.addEventListener('pointerup', stop);
+            traceCanvas.addEventListener('pointercancel', stop);
+        }
+
+        function flushTracePoints() {
+            traceRafId = null;
+            if (!traceCtx || tracePending.length < 2) return;
+            traceCtx.save();
+            traceCtx.lineCap = 'round'; traceCtx.lineJoin = 'round';
+            traceCtx.strokeStyle = traceEraser ? '#f8fafc' : traceColor;
+            traceCtx.lineWidth = traceEraser ? 22 : traceStrokeWidth;
+            traceCtx.beginPath();
+            traceCtx.moveTo(tracePending[0].x, tracePending[0].y);
+            for (let i = 1; i < tracePending.length; i++) traceCtx.lineTo(tracePending[i].x, tracePending[i].y);
+            traceCtx.stroke();
+            traceCtx.restore();
+            tracePending = [tracePending[tracePending.length - 1]];
+        }
+
+        function resizeTracingCanvas() {
+            if (!traceCanvas) return;
+            const r = traceCanvas.parentElement.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            traceCanvas.width = r.width;
+            traceCanvas.height = r.height;
+            redrawTracingHistory();
+        }
+
+        function redrawTracingHistory() {
+            if (!traceCtx || !traceCanvas) return;
+            traceCtx.clearRect(0, 0, traceCanvas.width, traceCanvas.height);
+            const letter = LETTERS_DATA[currentLetterIndex]?.char || 'أ';
+            traceCtx.save();
+            traceCtx.font = `900 ${Math.min(165, traceCanvas.height * 0.68)}px Tahoma, Arial, sans-serif`;
+            traceCtx.textAlign = 'center'; traceCtx.textBaseline = 'middle';
+            traceCtx.setLineDash([10, 10]); traceCtx.strokeStyle = 'rgba(148,163,184,0.5)'; traceCtx.lineWidth = 3.5;
+            traceCtx.strokeText(letter, traceCanvas.width / 2, traceCanvas.height / 2 + 8);
+            traceCtx.fillStyle = 'rgba(226,232,240,0.22)';
+            traceCtx.fillText(letter, traceCanvas.width / 2, traceCanvas.height / 2 + 8);
+            traceCtx.restore();
+
+            traceHistory.forEach(s => {
+                if (!s.length) return;
+                traceCtx.save();
+                traceCtx.lineCap = 'round'; traceCtx.lineJoin = 'round';
+                traceCtx.strokeStyle = s[0].color; traceCtx.lineWidth = s[0].width;
+                traceCtx.beginPath(); traceCtx.moveTo(s[0].x, s[0].y);
+                for (let i = 1; i < s.length; i++) traceCtx.lineTo(s[i].x, s[i].y);
+                traceCtx.stroke();
+                traceCtx.restore();
+            });
+        }
+
+        function setTraceColor(c) { traceEraser = false; traceColor = c; document.getElementById('traceEraserBtn').classList.remove('btn-active'); }
+        function toggleTraceEraser() { traceEraser = !traceEraser; document.getElementById('traceEraserBtn').classList.toggle('btn-active', traceEraser); }
+        function updateTraceStroke() { const v = parseInt(document.getElementById('traceStrokeSize').value, 10); if (!isNaN(v)) traceStrokeWidth = v; }
+        function undoTraceStroke() { traceHistory.pop(); redrawTracingHistory(); }
+        function clearTraceCanvas() { traceHistory = []; redrawTracingHistory(); }
+
+        /* === قلم المعلم والطالب فوق الصفحة === */
+        function initOverlayCanvas() {
+            overlayCanvas = document.getElementById('overlayCanvas');
+            overlayCtx = overlayCanvas.getContext('2d', { desynchronized: true });
+            resizeOverlayCanvas();
+
+            overlayCanvas.addEventListener('pointerdown', e => {
+                if (!overlayActive) return;
+                overlayCanvas.setPointerCapture(e.pointerId);
+                isOverlayDrawing = true;
+                const pos = getCanvasPoint(overlayCanvas, e);
+                currentOverlayPath = [{ x: pos.x, y: pos.y, color: overlayColor, width: overlayEraser ? 24 : overlayStrokeWidth, eraser: overlayEraser }];
+                overlayPending = [pos];
+                overlayCtx.save();
+                overlayCtx.lineCap = 'round'; overlayCtx.lineJoin = 'round';
+                overlayCtx.globalCompositeOperation = overlayEraser ? 'destination-out' : 'source-over';
+                overlayCtx.strokeStyle = overlayColor;
+                overlayCtx.lineWidth = overlayEraser ? 24 : overlayStrokeWidth;
+                overlayCtx.beginPath(); overlayCtx.moveTo(pos.x, pos.y); overlayCtx.lineTo(pos.x + 0.1, pos.y + 0.1); overlayCtx.stroke();
+                overlayCtx.restore();
+            });
+
+            overlayCanvas.addEventListener('pointermove', e => {
+                if (!overlayActive || !isOverlayDrawing) return;
+                const pos = getCanvasPoint(overlayCanvas, e);
+                overlayPending.push(pos);
+                currentOverlayPath.push({ x: pos.x, y: pos.y, color: overlayColor, width: overlayEraser ? 24 : overlayStrokeWidth, eraser: overlayEraser });
+                if (!overlayRafId) overlayRafId = requestAnimationFrame(flushOverlayPoints);
+            });
+
+            const stop = () => {
+                if (!isOverlayDrawing) return;
+                isOverlayDrawing = false;
+                if (overlayRafId) { cancelAnimationFrame(overlayRafId); overlayRafId = null; }
+                flushOverlayPoints();
+                if (currentOverlayPath.length) { overlayHistory.push(currentOverlayPath); currentOverlayPath = []; }
+                overlayCtx.globalCompositeOperation = 'source-over';
+            };
+            overlayCanvas.addEventListener('pointerup', stop);
+            overlayCanvas.addEventListener('pointercancel', stop);
+        }
+
+        function flushOverlayPoints() {
+            overlayRafId = null;
+            if (!overlayCtx || overlayPending.length < 2) return;
+            overlayCtx.save();
+            overlayCtx.lineCap = 'round'; overlayCtx.lineJoin = 'round';
+            overlayCtx.globalCompositeOperation = overlayEraser ? 'destination-out' : 'source-over';
+            overlayCtx.strokeStyle = overlayColor;
+            overlayCtx.lineWidth = overlayEraser ? 24 : overlayStrokeWidth;
+            overlayCtx.beginPath();
+            overlayCtx.moveTo(overlayPending[0].x, overlayPending[0].y);
+            for (let i = 1; i < overlayPending.length; i++) overlayCtx.lineTo(overlayPending[i].x, overlayPending[i].y);
+            overlayCtx.stroke();
+            overlayCtx.restore();
+            overlayPending = [overlayPending[overlayPending.length - 1]];
+        }
+
+        function redrawOverlayHistory() {
+            if (!overlayCtx || !overlayCanvas) return;
+            overlayCtx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
+            overlayHistory.forEach(s => {
+                if (!s.length) return;
+                overlayCtx.save();
+                if (s[0].stamp) {
+                    overlayCtx.globalCompositeOperation = 'source-over';
+                    overlayCtx.font = '46px Tahoma, Arial, sans-serif';
+                    overlayCtx.textAlign = 'center'; overlayCtx.textBaseline = 'middle';
+                    overlayCtx.fillText('⭐', s[0].x, s[0].y);
+                } else {
+                    overlayCtx.lineCap = 'round'; overlayCtx.lineJoin = 'round';
+                    overlayCtx.globalCompositeOperation = s[0].eraser ? 'destination-out' : 'source-over';
+                    overlayCtx.strokeStyle = s[0].color;
+                    overlayCtx.lineWidth = s[0].width;
+                    overlayCtx.beginPath(); overlayCtx.moveTo(s[0].x, s[0].y);
+                    for (let i = 1; i < s.length; i++) overlayCtx.lineTo(s[i].x, s[i].y);
+                    overlayCtx.stroke();
+                }
+                overlayCtx.restore();
+            });
+        }
+
+        function resizeOverlayCanvas() {
+            if (!overlayCanvas) return;
+            overlayCanvas.width = window.innerWidth;
+            overlayCanvas.height = window.innerHeight;
+            redrawOverlayHistory();
+        }
+
+        function toggleOverlayMode() {
+            overlayActive = !overlayActive;
+            const c = document.getElementById('overlayCanvas');
+            const t = document.getElementById('overlayToolbar');
+            const b = document.getElementById('overlayToggleBtn');
+            if (overlayActive) {
+                resizeOverlayCanvas();
+                c.classList.remove('hidden');
+                c.style.pointerEvents = 'auto';
+                t.classList.remove('hidden');
+                b.classList.add('btn-active');
+            } else {
+                c.classList.add('hidden');
+                c.style.pointerEvents = 'none';
+                t.classList.add('hidden');
+                b.classList.remove('btn-active');
+            }
+        }
+
+        function setOverlayColor(c) { overlayEraser = false; overlayColor = c; document.getElementById('overlayEraserBtn').classList.remove('btn-active'); }
+        function setOverlayStrokeWidth(v) { const n = parseInt(v, 10); if (!isNaN(n)) overlayStrokeWidth = n; }
+        function setOverlayEraser() { overlayEraser = true; document.getElementById('overlayEraserBtn').classList.add('btn-active'); }
+        function undoOverlayStroke() { overlayHistory.pop(); redrawOverlayHistory(); }
+        function clearOverlayCanvas() { overlayHistory = []; redrawOverlayHistory(); }
+
+        function stampHeroStar() {
+            if (!overlayActive) toggleOverlayMode();
+            const x = overlayCanvas.width * (0.25 + Math.random() * 0.5);
+            const y = overlayCanvas.height * (0.25 + Math.random() * 0.5);
+            overlayHistory.push([{ stamp: true, x, y }]);
+            redrawOverlayHistory();
+            if (currentView === 'letter') markLetterDone(LETTERS_DATA[currentLetterIndex].char);
+            celebrateHero();
+        }
+
+        /* تهيئة التطبيق */
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedState();
+            loadCustomApplause();
+            initTracingCanvas();
+            initOverlayCanvas();
+            renderLettersGrid();
+            updateProgressUI();
+            navigateTo('guide');
+            ['pointerdown', 'touchstart', 'click'].forEach(evt => window.addEventListener(evt, unlockAudio, { once: true, passive: true }));
+        });
+
+        window.addEventListener('resize', () => {
+            resizeTracingCanvas();
+            resizeOverlayCanvas();
+        });
+    </script>
+</body>
+</html>
